@@ -1,0 +1,24 @@
+{
+  "title": "Notes API",
+  "uid": "notes-api",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    {
+      "type": "stat", "title": "API up", "gridPos": { "x": 0, "y": 0, "w": 6, "h": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "up{job=\"api\"}" }]
+    },
+    {
+      "type": "timeseries", "title": "Requests per second", "gridPos": { "x": 6, "y": 0, "w": 18, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum by (path) (rate(http_requests_total[1m]))", "legendFormat": "{{path}}" }]
+    },
+    {
+      "type": "timeseries", "title": "95th percentile latency (s)", "gridPos": { "x": 0, "y": 8, "w": 24, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum by (le, path) (rate(http_request_duration_seconds_bucket[5m])))", "legendFormat": "{{path}}" }]
+    }
+  ]
+}
